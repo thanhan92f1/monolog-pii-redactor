@@ -19,7 +19,7 @@ final class CreditCardRuleTest extends RuleTestCase
      *
      * @return iterable<string, array{string}>
      */
-    public static function testCards(): iterable
+    public static function cardNumbers(): iterable
     {
         yield 'visa' => ['4111111111111111'];
         yield 'visa 2' => ['4012888888881881'];
@@ -38,7 +38,7 @@ final class CreditCardRuleTest extends RuleTestCase
         yield 'unionpay' => ['6200000000000005'];
     }
 
-    #[DataProvider('testCards')]
+    #[DataProvider('cardNumbers')]
     public function testRedactsKnownTestNumbers(string $card): void
     {
         $this->assertRedacted('card=' . $card . ';', 'card=[X];');

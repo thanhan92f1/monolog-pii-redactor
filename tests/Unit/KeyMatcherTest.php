@@ -16,9 +16,13 @@ final class KeyMatcherTest extends TestCase
      */
     public static function sensitive(): iterable
     {
-        foreach (['password', 'Password', 'PASSWORD', 'api_key', 'Api-Key', 'apiKey', 'X-Api-Key', 'Authorization',
+        $keys = [
+            'password', 'Password', 'PASSWORD', 'api_key', 'Api-Key', 'apiKey', 'X-Api-Key', 'Authorization',
             'set-cookie', 'access_token', 'db_password', 'stripeSecret', 'csrf_token', 'aws_credentials',
-            'password_confirmation', 'cvv'] as $key) {
+            'password_confirmation', 'cvv',
+        ];
+
+        foreach ($keys as $key) {
             yield $key => [$key];
         }
     }
@@ -34,8 +38,12 @@ final class KeyMatcherTest extends TestCase
      */
     public static function harmless(): iterable
     {
-        foreach (['user_id', 'email_verified', 'token_count_total', 'passenger', 'keyboard', 'id', 'status',
-            'tokenizer', 'secretary_name'] as $key) {
+        $keys = [
+            'user_id', 'email_verified', 'token_count_total', 'passenger', 'keyboard', 'id', 'status',
+            'tokenizer', 'secretary_name',
+        ];
+
+        foreach ($keys as $key) {
             yield $key => [$key];
         }
     }
