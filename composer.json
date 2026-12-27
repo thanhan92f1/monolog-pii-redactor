@@ -20,6 +20,7 @@
     "monolog/monolog": "^3.0"
   },
   "require-dev": {
+    "orchestra/testbench": "^9.0 || ^10.0",
     "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^11.5",
     "squizlabs/php_codesniffer": "^3.11"
@@ -35,6 +36,13 @@
   "autoload-dev": {
     "psr-4": {
       "MonologPiiRedactor\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "MonologPiiRedactor\\Laravel\\PiiRedactorServiceProvider"
+      ]
     }
   },
   "config": {
