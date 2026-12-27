@@ -115,6 +115,31 @@ jobs:
       - name: PHPUnit (unit suite)
         run: vendor/bin/phpunit --testsuite unit
 
+  package:
+    name: Package (composer archive)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --strict --no-check-lock
+
+      - name: Build archive
+        run: |
+          composer archive --format=zip --dir=dist --file=monolog-pii-redactor-ci
+          unzip -l dist/*.zip
+          unzip -l dist/*.zip | grep -q 'config/pii-redactor.php'
+          if unzip -l dist/*.zip | grep -qE ' (tests|\.github)/'; then
+            echo "::error::development files leaked into the archive"
+            exit 1
+          fi
+
   gitleaks:
     name: Secret scan (gitleaks)
     runs-on: ubuntu-latest
