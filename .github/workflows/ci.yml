@@ -76,11 +76,15 @@ jobs:
           coverage: none
           tools: composer:v2
 
-      - name: Install lowest dependencies
-        run: composer update --no-interaction --no-progress --prefer-dist --prefer-lowest --prefer-stable
+      - name: Install lowest dependencies (Laravel 11)
+        run: |
+          composer require --dev --no-update --no-interaction "orchestra/testbench:^9.0"
+          composer update --no-interaction --no-progress --prefer-dist --prefer-lowest --prefer-stable
 
-      - name: Show resolved Monolog and Laravel versions
-        run: composer show monolog/monolog laravel/framework | grep -E "^(name|versions)"
+      - name: Show resolved versions
+        run: |
+          composer show monolog/monolog | grep -E "^versions"
+          composer show laravel/framework | grep -E "^versions"
 
       - name: PHPUnit
         run: vendor/bin/phpunit

@@ -45,7 +45,13 @@ final class PiiRedactorServiceProvider extends ServiceProvider
             );
         });
 
-        $this->attachToChannels();
+        // Run before any provider boots (so channels created during boot are covered) but after the
+        // application configuration is final.
+        if ($this->app->isBooted()) {
+            $this->attachToChannels();
+        } else {
+            $this->app->booting(fn () => $this->attachToChannels());
+        }
     }
 
     public function boot(): void
@@ -58,7 +64,7 @@ final class PiiRedactorServiceProvider extends ServiceProvider
     /**
      * Add the RedactPii tap to the channels listed in "pii-redactor.channels".
      *
-     * Done at registration time so that channels resolved by other providers during boot are covered.
+     * Channels that were already resolved before this runs keep their existing configuration.
      */
     private function attachToChannels(): void
     {
