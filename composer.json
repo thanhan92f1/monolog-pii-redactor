@@ -1,0 +1,49 @@
+{
+  "name": "thanhan92f1/monolog-pii-redactor",
+  "description": "Monolog 3 processor that redacts PII and secrets (emails, phone numbers, Luhn-checked card numbers, IBANs, JWTs, API keys, passwords) from log messages and context, with optional Laravel integration.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["monolog", "logging", "pii", "gdpr", "redaction", "masking", "laravel", "privacy", "pci-dss"],
+  "homepage": "https://github.com/thanhan92f1/monolog-pii-redactor",
+  "authors": [
+    {
+      "name": "Nguyen Thanh An",
+      "homepage": "https://github.com/thanhan92f1"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/thanhan92f1/monolog-pii-redactor/issues",
+    "source": "https://github.com/thanhan92f1/monolog-pii-redactor"
+  },
+  "require": {
+    "php": "^8.2",
+    "monolog/monolog": "^3.0"
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^11.5",
+    "squizlabs/php_codesniffer": "^3.11"
+  },
+  "suggest": {
+    "laravel/framework": "Enables the auto-discovered service provider and logging tap (Laravel 11 or 12)."
+  },
+  "autoload": {
+    "psr-4": {
+      "MonologPiiRedactor\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "MonologPiiRedactor\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "scripts": {
+    "lint": "phpcs",
+    "lint:fix": "phpcbf",
+    "analyse": "phpstan analyse --memory-limit=1G",
+    "test": "phpunit"
+  }
+}
