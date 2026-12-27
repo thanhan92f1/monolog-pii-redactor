@@ -47,7 +47,7 @@ final class PiiRedactorServiceProvider extends ServiceProvider
 
         // Run before any provider boots (so channels created during boot are covered) but after the
         // application configuration is final.
-        if ($this->app->isBooted()) {
+        if (method_exists($this->app, 'isBooted') && $this->app->isBooted()) {
             $this->attachToChannels();
         } else {
             $this->app->booting(fn () => $this->attachToChannels());

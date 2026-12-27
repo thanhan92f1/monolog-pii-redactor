@@ -56,6 +56,10 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: Allow installing Laravel 11 (past its security support window)
+        if: matrix.laravel == '11'
+        run: composer config --no-interaction audit.block-insecure false
+
       - name: Install dependencies (Laravel ${{ matrix.laravel }})
         run: |
           composer require --dev --no-update --no-interaction "orchestra/testbench:${{ matrix.testbench }}"
@@ -78,6 +82,7 @@ jobs:
 
       - name: Install lowest dependencies (Laravel 11)
         run: |
+          composer config --no-interaction audit.block-insecure false
           composer require --dev --no-update --no-interaction "orchestra/testbench:^9.0"
           composer update --no-interaction --no-progress --prefer-dist --prefer-lowest --prefer-stable
 
