@@ -63,7 +63,9 @@ final class PatternRule implements Rule
         $result = preg_replace_callback(
             $this->pattern,
             function (array $match) use ($mask): string {
+                // PHPStan does not model PREG_OFFSET_CAPTURE for callbacks: each group is [text, offset].
                 /** @var array<int|string, array{0: string, 1: int}> $match */
+                [$full, $fullOffset] = $match[0]; // @phpstan-ignore varTag.nativeType|string, array{0: string, 1: int}> $match */
                 [$full, $fullOffset] = $match[0];
 
                 if (isset($match['secret']) && $match['secret'][1] >= 0 && $match['secret'][0] !== '') {
